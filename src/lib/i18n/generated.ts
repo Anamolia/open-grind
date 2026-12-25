@@ -874,6 +874,11 @@ export interface Messages {
 	"profile.report.childSafety.guide.a11y.description": undefined;
 	"profile.report.childSafety.guide.contact": undefined;
 	"profile.report.childSafety.guide.danger": undefined;
+	"profile.report.childSafety.guide.form.failed": undefined;
+	"profile.report.childSafety.guide.form.message": undefined;
+	"profile.report.childSafety.guide.form.replyTo": undefined;
+	"profile.report.childSafety.guide.form.send": undefined;
+	"profile.report.childSafety.guide.form.sent": undefined;
 	"profile.report.childSafety.guide.howTo": { button: string };
 	"profile.report.childSafety.guide.standards": undefined;
 	"profile.report.childSafety.guide.title": undefined;
