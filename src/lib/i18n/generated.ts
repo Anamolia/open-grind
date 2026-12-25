@@ -1048,6 +1048,9 @@ export interface Messages {
 	"settings.app.sections.privacy": undefined;
 	"settings.app.sections.security": undefined;
 	"settings.app.sections.updates": undefined;
+	"settings.app.showMatureContent.confirm.action": undefined;
+	"settings.app.showMatureContent.confirm.description": undefined;
+	"settings.app.showMatureContent.confirm.title": undefined;
 	"settings.app.showMatureContent.description": undefined;
 	"settings.app.showMatureContent.title": undefined;
 	"settings.app.stayOnline.description": undefined;
