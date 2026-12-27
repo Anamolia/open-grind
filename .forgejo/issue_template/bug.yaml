@@ -14,6 +14,8 @@ body:
 
         **Known issues:**
 
+        - [Cloudflare or Grindr blocking requests](https://git.opengrind.org/open-grind/open-grind/issues/81)
+
         - [Profiles don't load (empty profile picture)](https://git.opengrind.org/open-grind/open-grind/issues/612)
         - [Blank profiles (e.g. after unblocking, or clicking from grid or taps)](https://git.opengrind.org/open-grind/open-grind/issues/612)
 
@@ -21,8 +23,6 @@ body:
         - [Can no longer send expiring photos](https://git.opengrind.org/open-grind/open-grind/issues/619)
 
         - [Google Play: "Error 8: The client version is deprecated"](https://git.opengrind.org/open-grind/open-grind/issues/606#issuecomment-5982)
-
-        - [Cloudflare or Grindr blocking requests](https://git.opengrind.org/open-grind/open-grind/issues/81)
 
         Do not put "Something went wrong" in the title**, instead paste redacted error details and describe what happened.
 
