@@ -7,7 +7,10 @@ import {
 	genderFilterFlag,
 	refreshFeatureFlags,
 } from "#lib/api/feature-flags-state.svelte.ts";
-import { onProfileViewabilityChange } from "#lib/api/users/profile-viewability.ts";
+import {
+	isProfileViewable,
+	onProfileViewabilityChange,
+} from "#lib/api/users/profile-viewability.ts";
 import { onProfileEdit } from "#lib/api/users/profiles.ts";
 import {
 	preferencesSnapshot,
@@ -255,7 +258,9 @@ class GridState {
 		const loadedIds = new Set(this.items.map((item) => item.id));
 		this.items = [
 			...this.items,
-			...result.items.filter((item) => !loadedIds.has(item.id)),
+			...result.items.filter(
+				({ id }) => !loadedIds.has(id) && isProfileViewable(id),
+			),
 		];
 		this.nextPage = result.nextPage;
 	}
@@ -352,7 +357,10 @@ class GridState {
 			if (this.#generation.isStale(generation)) return;
 			this.currentQuery = query;
 			this.#resolvingIds.clear();
-			const firstPageIds = new Set(result.items.map((item) => item.id));
+			const firstPage = result.items.filter(({ id }) =>
+				isProfileViewable(id),
+			);
+			const firstPageIds = new Set(firstPage.map(({ id }) => id));
 			const laterPages =
 				opts?.keepLoadedPages && geohash === requestedGeohash
 					? this.items.filter(
@@ -362,7 +370,7 @@ class GridState {
 						)
 					: [];
 			this.#firstPageIds = firstPageIds;
-			this.items = [...result.items, ...laterPages];
+			this.items = [...firstPage, ...laterPages];
 			if (laterPages.length === 0) this.nextPage = result.nextPage;
 			this.paging.rearm();
 			this.#shownFrom = startedAt;
