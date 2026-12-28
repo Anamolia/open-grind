@@ -24,9 +24,11 @@ Yes, on iPhone with iOS 16.4 or later. Install it from AltStore PAL (EU, Brazil 
 
 ::: details Why isn't the grid sorted by distance?
 
-Open Grind shows profiles in the order Grindr's API returns them, and Grindr mixes nearby profiles with some far away. Sorting is planned, but it's harder than it looks: profiles arrive in mixed batches and some hide their distance.
+Update to v0.1.0-rc.3 or newer, which sorts the grid by distance. Older versions show profiles in the order Grindr sends them, with popular and boosted profiles before nearer ones.
 
-Follow [#149](https://git.opengrind.org/open-grind/open-grind/issues/149) (sorting) and [#150](https://git.opengrind.org/open-grind/open-grind/issues/150) (distance filter) for updates.
+Profiles that hide their distance stay close to where Grindr placed them.
+
+Filtering the grid by distance is currently not possible. Follow [#150](https://git.opengrind.org/open-grind/open-grind/issues/150) for updates.
 
 :::
 
