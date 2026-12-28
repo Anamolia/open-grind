@@ -355,6 +355,8 @@ class GridState {
 			});
 			const result = await getGrid(query);
 			if (this.#generation.isStale(generation)) return;
+			const samePlace =
+				this.currentQuery?.nearbyGeoHash === query.nearbyGeoHash;
 			this.currentQuery = query;
 			this.#resolvingIds.clear();
 			const firstPage = result.items.filter(({ id }) =>
@@ -362,7 +364,7 @@ class GridState {
 			);
 			const firstPageIds = new Set(firstPage.map(({ id }) => id));
 			const laterPages =
-				opts?.keepLoadedPages && geohash === requestedGeohash
+				opts?.keepLoadedPages && samePlace
 					? this.items.filter(
 							(item) =>
 								!this.#firstPageIds.has(item.id) &&

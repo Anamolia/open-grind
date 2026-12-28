@@ -651,6 +651,19 @@ describe("loaded pages", () => {
 		expect(gridState.nextPage).toBe(1);
 	});
 
+	it("starts the grid over at a new place reached by a beat that failed", async () => {
+		resolveGeohashMock.mockResolvedValue(NEXT);
+		gridState.viewActive = true;
+		getGridMock.mockRejectedValueOnce(new Error("offline"));
+		await gridState.refresh({ background: true });
+
+		getGridMock.mockResolvedValue(page([10, 11], { nextPage: 1 }));
+		await gridState.refresh({ background: true });
+
+		expect(gridState.items.map((item) => item.id)).toEqual([10, 11]);
+		expect(gridState.nextPage).toBe(1);
+	});
+
 	it("keeps a removed tile out of the kept pages", async () => {
 		gridState.removeProfile(5);
 		getGridMock.mockResolvedValue(page([1, 2, 3], { nextPage: 1 }));
