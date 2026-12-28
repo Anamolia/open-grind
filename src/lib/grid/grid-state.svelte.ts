@@ -242,12 +242,9 @@ class GridState {
 	}
 
 	async #loadPage(page: number): Promise<void> {
-		const generation = this.#generation.current;
 		const query = this.currentQuery;
 		if (query === null) return;
-		const isCurrent = () =>
-			!this.#generation.isStale(generation) &&
-			query === this.currentQuery;
+		const isCurrent = () => query === this.currentQuery;
 		const result = await getGrid({ ...query, pageNumber: page }).catch(
 			(error: unknown) => {
 				if (isCurrent()) throw error;
