@@ -137,6 +137,12 @@ cp "$ipa" "$work/builds/"
 built=$(TZ=UTC zipinfo -T "$work/builds/${ipa##*/}" | awk '$7 ~ /^[0-9]+[.][0-9]+$/ { print $7 }' | sort -u) || true
 [ "$built" = "$(jq -nr "$epoch + $epoch % 2 | strftime(\"%Y%m%d.%H%M%S\")")" ] || fail "$ipa is not built from $tag"
 
+logged=$(logged_checksums build-apple)
+built=$( (cd "$root/src-tauri/target/release/ad-hoc" && sha256sum -- "${macos##*/}") && (cd "$work/builds" && sha256sum -- "${ipa##*/}"))
+built=$(sort <<<"$built")
+diff <(echo "$logged") <(echo "$built") || fail "build-apple built another macOS zip or IPA"
+echo "── build-apple built the same macOS zip and IPA"
+
 with_passphrase() {
 	if [ "$prompt_each" -eq 1 ]; then
 		"$@"

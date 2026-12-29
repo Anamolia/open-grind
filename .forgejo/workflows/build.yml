@@ -16,7 +16,7 @@ on:
       artifacts:
         description: >-
           artifacts to build: all, or a comma-separated subset of
-          android, linux-x86_64, linux-arm64, windows-x86_64, windows-arm64
+          android, linux-x86_64, linux-arm64, windows-x86_64, windows-arm64, apple
         type: string
         default: all
       allow_dev:
@@ -329,6 +329,44 @@ jobs:
           retention-days: 2
       - name: List the checksums
         run: cd out && sha256sum -- *
+
+  # A fresh VM without signing keys. ci/sign-release.sh compares these checksums with the maintainer's own Apple builds.
+  build-apple:
+    if: inputs.artifacts == 'all' || contains(inputs.artifacts, 'apple')
+    runs-on: ["xcode", "tart"]
+    timeout-minutes: 60
+    env:
+      BUILD_ROOT: /private/tmp/work-apple
+    steps:
+      - name: Checkout
+        run: |
+          : "${BUILD_ROOT:?}"
+          rm -rf "$BUILD_ROOT"
+          mkdir -p "$BUILD_ROOT"
+          cd "$BUILD_ROOT"
+          git init -q .
+          git remote add origin "$FORGEJO_SERVER_URL/$FORGEJO_REPOSITORY.git"
+          git fetch -q --depth 1 origin "$FORGEJO_SHA"
+          git checkout -q "$FORGEJO_SHA"
+          git submodule update --init --recursive
+      - name: Check the version
+        env:
+          ALLOW_DEV: ${{ inputs.allow_dev }}
+        run: cd "${BUILD_ROOT:?}" && sh ci/check-release-version.sh
+      - name: Set up the build environment
+        run: cd "${BUILD_ROOT:?}" && sh ci/setup-build.sh nix
+      - name: Build
+        run: |
+          cd "${BUILD_ROOT:?}"
+          xcodebuild -version
+          for target in macos ios; do
+            env -i HOME="$HOME" USER="$(id -un)" TERM=dumb CARGO_HOME=/private/tmp/cargo \
+              NIX_CONFIG="experimental-features = nix-command flakes" \
+              PATH=/nix/var/nix/profiles/default/bin:/usr/bin:/bin:/usr/sbin:/sbin \
+              nix run ".#build-$target"
+          done
+      - name: List the checksums
+        run: cd "${BUILD_ROOT:?}/src-tauri/target/release/artifacts" && shasum -a 256 -- *-macos.zip *-ios.ipa
 
   verify:
     needs:
