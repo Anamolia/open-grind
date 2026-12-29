@@ -350,6 +350,13 @@
 				"standards": "Règles d’Open Grind relatives à la sécurité des enfants",
 				"a11y": {
 					"description": "Comment signaler un problème lié à la sécurité des enfants sur Open Grind."
+				},
+				"form": {
+					"message": "Que s’est-il passé ?",
+					"replyTo": "Votre e-mail, si réponse souhaitée",
+					"send": "Envoyer à Open Grind",
+					"sent": "Envoyé à Open Grind.",
+					"failed": "Envoi impossible. Écrivez plutôt à l’adresse e-mail ci-dessus."
 				}
 			}
 		}
