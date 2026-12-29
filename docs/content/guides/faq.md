@@ -18,7 +18,7 @@ Bans reported so far usually had other causes, like breaking Grindr's rules. Sti
 
 ::: details Is Open Grind available on iPhone?
 
-Yes, on iPhone with iOS 16.4 or later. Install it from AltStore PAL (EU, Brazil and Japan only) or TestFlight (temporarily unavailable), or sideload the IPA, see [Download → iOS](/guides/download#ios). There is no iPad build. To get notifications, see [Notifications → iOS](/guides/notifications#ios).
+Yes, on iPhone with iOS 16.4 or later. Install it from AltStore PAL (EU, Brazil and Japan only) or TestFlight (unavailable), or sideload the IPA, see [Download → iOS](/guides/download#ios). There is no iPad build. To get notifications, see [Notifications → iOS](/guides/notifications#ios).
 
 :::
 
