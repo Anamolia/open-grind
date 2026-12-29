@@ -552,6 +552,8 @@ export interface Messages {
 	"feedback.accountStatus.ageRestricted.title": undefined;
 	"feedback.accountStatus.ageRestricted.verifyAge": undefined;
 	"feedback.accountStatus.ageVerification.description": undefined;
+	"feedback.accountStatus.ageVerification.resetLocation": undefined;
+	"feedback.accountStatus.ageVerification.resetLocationHint": undefined;
 	"feedback.accountStatus.ageVerification.title": undefined;
 	"feedback.accountStatus.appeal": undefined;
 	"feedback.accountStatus.banReason.blackmailAndThreats": undefined;
