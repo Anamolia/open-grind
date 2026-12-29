@@ -108,7 +108,7 @@ logged_checksums() {
 		curl -fsS "$api/actions/jobs/$job/logs" | sed -nE "s/^[^ ]+ ([0-9a-f]{64}  open-grind-$tag-[^ ]+)$/\1/p" || fail "the log of $name can't be read"
 	done | sort
 }
-for provider in cherry vultr hetzner scaleway gcore; do
+for provider in vultr hetzner scaleway gcore; do
 	case "$provider" in
 	scaleway | gcore)
 		names=("build-linux-arm64 ($provider)")
@@ -209,7 +209,7 @@ minisign -Vm SHA256SUMS -P $release_key &&
 
 </details>
 
-> Builds were independently [reproduced]($forge/src/branch/main/REPRODUCIBILITY.md) by: [Cherry Servers, Vultr, Hetzner, Scaleway and Gcore]($forge_run) (Android, Linux and Windows). [GitHub Actions]($mirror/actions/workflows/reproduce.yml?query=branch%3A$tag) rebuilds every platform on its own and [attests]($mirror/attestations) the files if they match.
+> Builds were independently [reproduced]($forge/src/branch/main/REPRODUCIBILITY.md) by: [Vultr, Hetzner, Scaleway and Gcore]($forge_run) (Android, Linux and Windows). [GitHub Actions]($mirror/actions/workflows/reproduce.yml?query=branch%3A$tag) rebuilds every platform on its own and [attests]($mirror/attestations) the files if they match.
 NOTES
 
 mv "$release" "$out"

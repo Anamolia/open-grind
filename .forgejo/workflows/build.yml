@@ -7,7 +7,7 @@ on:
         description: x86_64 builders to compare
         type: choice
         default: all
-        options: [all, cherry, vultr, hetzner, none]
+        options: [all, vultr, hetzner, none]
       arm64_providers:
         description: arm64 builders to compare
         type: choice
@@ -31,7 +31,7 @@ concurrency:
 env:
   BOXES: >-
     ${{ inputs.x86_64_providers == 'none' && '[]'
-    || (inputs.x86_64_providers == 'all' && '["cherry","vultr","hetzner"]'
+    || (inputs.x86_64_providers == 'all' && '["vultr","hetzner"]'
     || format('["{0}"]', inputs.x86_64_providers)) }}
   ARM_BOXES: >-
     ${{ inputs.arm64_providers == 'none' && '[]'
@@ -47,7 +47,7 @@ jobs:
       fail-fast: false
       matrix:
         provider: >-
-          ${{ fromJson(inputs.x86_64_providers == 'all' && '["cherry","vultr","hetzner"]'
+          ${{ fromJson(inputs.x86_64_providers == 'all' && '["vultr","hetzner"]'
           || format('["{0}"]', inputs.x86_64_providers)) }}
     runs-on: ["debian", "8c16g", "${{ matrix.provider }}"]
     timeout-minutes: 55
@@ -116,7 +116,7 @@ jobs:
       fail-fast: false
       matrix:
         provider: >-
-          ${{ fromJson(inputs.x86_64_providers == 'all' && '["cherry","vultr","hetzner"]'
+          ${{ fromJson(inputs.x86_64_providers == 'all' && '["vultr","hetzner"]'
           || format('["{0}"]', inputs.x86_64_providers)) }}
     runs-on: ["debian", "8c16g", "${{ matrix.provider }}"]
     timeout-minutes: 30
@@ -230,7 +230,7 @@ jobs:
       fail-fast: false
       matrix:
         provider: >-
-          ${{ fromJson(inputs.x86_64_providers == 'all' && '["cherry","vultr","hetzner"]'
+          ${{ fromJson(inputs.x86_64_providers == 'all' && '["vultr","hetzner"]'
           || format('["{0}"]', inputs.x86_64_providers)) }}
     runs-on: ["debian", "8c16g", "${{ matrix.provider }}"]
     timeout-minutes: 25
@@ -284,7 +284,7 @@ jobs:
       fail-fast: false
       matrix:
         provider: >-
-          ${{ fromJson(inputs.x86_64_providers == 'all' && '["cherry","vultr","hetzner"]'
+          ${{ fromJson(inputs.x86_64_providers == 'all' && '["vultr","hetzner"]'
           || format('["{0}"]', inputs.x86_64_providers)) }}
     runs-on: ["debian", "8c16g", "${{ matrix.provider }}"]
     timeout-minutes: 25
