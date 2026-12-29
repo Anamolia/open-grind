@@ -172,7 +172,7 @@
 		},
 		{
 			"name": "browse/grid",
-			"description": "[Cascade](#get-cascade) returns stuff like advertisements, upsells and partial profiles, presumably ranked by algorithms or paid subscriptions. [Search](#search) returns full profiles, seemingly ranked simply by distance."
+			"description": "[Cascade](#get-cascade) returns full and partial profiles sorted by distance, and other items like advertisements and upsells. [Search](#search) returns full profiles, seemingly ranked simply by distance."
 		},
 		{
 			"name": "browse/hides",
@@ -5547,7 +5547,7 @@
 					}
 				},
 				"summary": "Get Cascade",
-				"description": "Fetching the cascade also marks our profile online by always instantly setting `onlineUntil` to current time + exactly 600 s. Every cascade except a `favorites` one also moves our profile to `nearbyGeoHash`, whatever its filters or page.",
+				"description": "Fetching the cascade also marks our profile online by always instantly setting `onlineUntil` to current time + exactly 600 s. Every cascade except a `favorites` one also moves our profile to `nearbyGeoHash`, whatever its filters or page.\n\nProfiles are sorted by distance, nearest first, and each page starts where the previous one ends. Profiles without `distanceMeters` are sorted by distance too. Some profiles with `isPopular` or `isBoosting` come before nearer ones.",
 				"x-query-groups": [
 					"CascadeQuery"
 				]
@@ -16752,7 +16752,8 @@
 				"name": "shuffle",
 				"in": "query",
 				"schema": {
-					"type": "boolean"
+					"type": "boolean",
+					"description": "boolean, `false` by default, `true` mixes the order of the nearest profiles"
 				}
 			},
 			"CascadeHotQuery": {
@@ -25614,7 +25615,8 @@
 						"type": "boolean"
 					},
 					"isPopular": {
-						"type": "boolean"
+						"type": "boolean",
+						"description": "boolean, `true` for profiles that may come before nearer ones"
 					},
 					"isOnPrep": {
 						"type": "boolean"
