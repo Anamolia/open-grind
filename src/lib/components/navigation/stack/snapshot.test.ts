@@ -383,7 +383,7 @@ describe("snapshotScreen", () => {
 
 		const shown = node.querySelector<HTMLElement>(".shown")!;
 		expect(shown.style.visibility).toBe("");
-		expect(shown.style.aspectRatio).toBe("1");
+		expect(shown.style.aspectRatio).toBe("1 / 1");
 		expect(
 			node.querySelector<HTMLElement>(".hidden")!.style.visibility,
 		).toBe("hidden");
