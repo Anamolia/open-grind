@@ -121,7 +121,7 @@ Open Grind has opt-in auto-updater that sends an anonymous request to git.opengr
 
 Open Grind installed from F-Droid, Google Play or .deb never updates itself, and updates are managed by your package manager or app store. Open Grind on iOS doesn't update itself either.
 
-**As of October 2nd, 2026, the estimated number of users is ~61 000 based on the downloads counter.**
+**As of December 29th, 2026, the estimated number of users is ~200 000 based on the downloads counter.**
 
 :::
 
