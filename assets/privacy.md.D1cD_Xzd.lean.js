@@ -1,0 +1,1 @@
+import{_ as r,o,c as n,ao as i}from"./chunks/framework.CzLjl5pl.js";const c=JSON.parse('{"title":"Privacy Policy","description":"","frontmatter":{},"headers":[],"relativePath":"privacy.md","filePath":"privacy.md"}'),t={name:"privacy.md"};function a(s,e,l,d,p,g){return o(),n("div",null,[...e[0]||(e[0]=[i("",23)])])}const u=r(t,[["render",a]]);export{c as __pageData,u as default};
