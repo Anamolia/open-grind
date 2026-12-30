@@ -25,6 +25,7 @@ import org.opengrind.language.NativeLanguage
 import org.opengrind.push.AppForeground
 import org.opengrind.push.PushNotifier
 import org.opengrind.voice.VoiceScreen
+import java.lang.ref.WeakReference
 
 class AppActivity : TauriActivity() {
 	private data class WebInsets(
@@ -114,6 +115,7 @@ class AppActivity : TauriActivity() {
 	}
 	
 	override fun onCreate(savedInstanceState: Bundle?) {
+		latest = WeakReference(this)
 		enableEdgeToEdge()
 		pendingWebViewWarning = WebViewSupport.current(
 			context = this,
@@ -289,5 +291,11 @@ class AppActivity : TauriActivity() {
 			} catch (_: ActivityNotFoundException) {
 			}
 		}
+	}
+
+	companion object {
+		private var latest = WeakReference<AppActivity>(null)
+
+		fun live(): AppActivity? = latest.get()?.takeUnless { it.isDestroyed }
 	}
 }
